@@ -84,10 +84,10 @@ void setMotorSpeedBTS(Motor_BTS *motor, double speed)
 void Inverse_Kinematics_Mecanum(double Vx, double Vy, double W, double z)
 {
 	float r = (7.6);
-	double V1x = (((Vx - Vy - (25) * W ) / r)*1.555)+z;
-	double V2x = (((Vx + Vy + (25) * W ) / r)*1.015)-z;		//0.942
-	double V3x = (((Vx + Vy - (25) * W ) / r)*1.555)+z;		//0.982
-	double V4x = (((Vx - Vy + (25) * W ) / r)*1.015)-z;		//1.017
+	double V1x = (((Vx - Vy - (41) * W ) / r)*1.040)+z;     //1.049
+	double V2x = (((Vx + Vy + (41) * W ) / r)*1.031)-z;		//1.031
+	double V3x = (((Vx + Vy - (41) * W ) / r)*1.048)+z;		//1.050
+	double V4x = (((Vx - Vy + (41) * W ) / r)*1.031)-z;		//1.037
 
 	setMotorSpeedBTS(&motors_bts[0], (int)V1x);
 	setMotorSpeedBTS(&motors_bts[1], (int)V2x);

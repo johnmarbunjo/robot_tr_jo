@@ -24,7 +24,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "stepper.h"
+#include "pneumatic.h"
+#include "servo.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -103,6 +105,13 @@ int main(void)
 	HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_1);
 	HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
 
+	/* Inisialisasi pin 3 motor stepper (Driver TB6560) */
+	Stepper_Init();
+	/* Inisialisasi 4 relay pneumatic */
+	Pneumatic_Init();
+	/* Inisialisasi 3 PWM servo DS3225 (50 Hz) */
+	Servo_Init();
+
   /* USER CODE END 2 */
   Inverse_Kinematics_Mecanum(0, 0, 0, 0);
   /* Infinite loop */
@@ -111,18 +120,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    Inverse_Kinematics_Omni(400, 0, 0);
-    HAL_Delay(1000);
-    Inverse_Kinematics_Omni(0, 400, 0);
-    HAL_Delay(1000);
-    Inverse_Kinematics_Omni(0, -400, 0);
-    HAL_Delay(1000);
-    Inverse_Kinematics_Omni(-400, 0, 0);
-    HAL_Delay(1000);
-    Inverse_Kinematics_Omni(0, 0, 0);
-    HAL_Delay(10000);
-
-  /**switch (receiveESP[0]) {
+  switch (receiveESP[0]) {
 		case 1: // MAJU
 			Inverse_Kinematics_Mecanum(2000, 0, 0, 0);
 			Selection = 1;
@@ -167,6 +165,108 @@ int main(void)
 			Inverse_Kinematics_Mecanum(-700, 700, 0, 0);
 			break;
 
+		case 11: // STEPPER 3 FORWARD (CW) - Contoh request
+			forwardStepper();
+			break;
+
+		case 12: // STEPPER 3 BACKWARD (CCW)
+			backwardStepper();
+			break;
+
+		case 13: // STEPPER 1 UP / CW
+			moveStepperUp();
+			break;
+
+		case 14: // STEPPER 1 DOWN / CCW
+			moveStepperDown();
+			break;
+
+		case 15: // STEPPER 2 RIGHT / CW
+			moveStepperRight();
+			break;
+
+		case 16: // STEPPER 2 LEFT / CCW
+			moveStepperLeft();
+			break;
+
+		case 17: // SEMUA STEPPER MAJU (CW)
+			forwardAllSteppers();
+			break;
+
+		case 18: // SEMUA STEPPER MUNDUR (CCW)
+			backwardAllSteppers();
+			break;
+
+		/* --- PNEUMATIC RELAY CONTROL --- */
+		case 19: // PNEU1 (C0) ON
+			pneu1_On();
+			break;
+
+		case 20: // PNEU1 (C0) OFF
+			pneu1_Off();
+			break;
+
+		case 21: // PNEU2 (C1) ON
+			pneu2_On();
+			break;
+
+		case 22: // PNEU2 (C1) OFF
+			pneu2_Off();
+			break;
+
+		case 23: // PNEU3 (C2) ON
+			pneu3_On();
+			break;
+
+		case 24: // PNEU3 (C2) OFF
+			pneu3_Off();
+			break;
+
+		case 25: // PNEU4 (C3) ON
+			pneu4_On();
+			break;
+
+		case 26: // PNEU4 (C3) OFF
+			pneu4_Off();
+			break;
+
+		/* --- SERVO DS3225 50 Hz CONTROL --- */
+		case 27: // FORWARD SERVO (0 -> 180 DERAJAT)
+			forwardServo();
+			break;
+
+		case 28: // BACKWARD SERVO (180 -> 0 DERAJAT)
+			backwardServo();
+			break;
+
+		case 29: // TOGGLE SERVO (0 <-> 180 DERAJAT)
+			toggleServo();
+			break;
+
+		case 30: // SERVO 2 FORWARD (180 DERAJAT)
+			servo2_Forward();
+			break;
+
+		case 31: // SERVO 2 BACKWARD (0 DERAJAT)
+			servo2_Backward();
+			break;
+
+		case 32: // SERVO 3 FORWARD (180 DERAJAT)
+			servo3_Forward();
+			break;
+
+		case 33: // SERVO 3 BACKWARD (0 DERAJAT)
+			servo3_Backward();
+			break;
+
+		case 34: // SEMUA SERVO FORWARD (180 DERAJAT)
+			forwardAllServos();
+			break;
+
+		case 35: // SEMUA SERVO BACKWARD (0 DERAJAT)
+			backwardAllServos();
+			break;
+
 		default:
 			// Blok ini berjalan saat ESP32 tidak sedang mengirim kode gerak
 			// aktif (mis. semua tombol dilepas). Sebelum benar-benar
@@ -195,8 +295,7 @@ int main(void)
 			}
 			Inverse_Kinematics_Mecanum(0, 0, 0, 0);
 			break;
-	}*/    
-
+	}    
   }  
     /* USER CODE BEGIN 3 */
 }

@@ -22,11 +22,19 @@ int constrain(int value, int minVal, int maxVal)
     return value;
 }
 
-// Fungsi delay milliseconds yang lebih akurat
+// Fungsi delay microseconds yang akurat menggunakan DWT Cycle Counter (Cortex-M4)
 void delayMicroseconds(uint32_t microseconds)
 {
-    uint32_t start = HAL_GetTick();
-    while ((HAL_GetTick() - start) < (microseconds / 1000));
+    if (microseconds == 0) return;
+
+    if (!(CoreDebug->DEMCR & CoreDebug_DEMCR_TRCENA_Msk)) {
+        CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+        DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+    }
+
+    uint32_t start = DWT->CYCCNT;
+    uint32_t ticks = microseconds * (SystemCoreClock / 1000000);
+    while ((DWT->CYCCNT - start) < ticks);
 }
 
 // Fungsi untuk menghasilkan pulse dengan durasi tertentu
