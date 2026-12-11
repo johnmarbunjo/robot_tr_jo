@@ -18,10 +18,10 @@ extern TIM_HandleTypeDef htim2, htim4, htim12;
  * Urutan array (index 0-3) merepresentasikan Motor 1 - Motor 4 sesuai
  * dokumen pin mapping:
  *
- *   Motor 1 : RPWM = PA1 (TIM2_CH2)  | LPWM = PA0  (TIM2_CH1)
- *   Motor 2 : RPWM = PB7 (TIM4_CH2)  | LPWM = PB6  (TIM4_CH1)
- *   Motor 3 : RPWM = PB10 (TIM2_CH3) | LPWM = PB11 (TIM2_CH4)
- *   Motor 4 : RPWM = PB15 (TIM12_CH2)| LPWM = PB14 (TIM12_CH1)
+ *   Motor 1 : RPWM = PB3 (TIM2_CH2)  | LPWM = PA15 (TIM2_CH1) => BELAKANG KANAN
+ *   Motor 2 : RPWM = PB7 (TIM4_CH2)  | LPWM = PB6  (TIM4_CH1) =>DEPAN KANAN
+ *   Motor 3 : RPWM = PB10 (TIM2_CH3) | LPWM = PB11 (TIM2_CH4) => BELAKANG KIRI
+ *   Motor 4 : RPWM = PB15 (TIM12_CH2)| LPWM = PB14 (TIM12_CH1)=> DEPAN KIRI
  */
 Motor_BTS motors_bts[NUM_MOTORS_BTS] =
 {
@@ -74,20 +74,27 @@ void setMotorSpeedBTS(Motor_BTS *motor, double speed)
  * ke setMotorSpeedBTS() untuk masing-masing motor.
  *
  * @param	Vx The desired linear velocity in the x direction (maju/mundur).
- * @param	Vy The desired linear velocity in the y direction (geser kiri/kanan).
- * @param	W  The desired angular velocity (rotasi di tempat).
- * @param	z  Offset tambahan/koreksi (misal kompensasi drift), ditambahkan
- * 			   secara diagonal-berlawanan pada tiap roda.
+ * @param	Vy The desired linear velocity in the y direction (+ = geser kiri,
+ * 			   - = geser kanan).
+ * @param	W  The desired angular velocity (+ = rotasi kiri/CCW,
+ * 			   - = rotasi kanan/CW).
+ * @param	z  Offset tambahan/koreksi (misal kompensasi drift): ditambahkan
+ * 			   pada roda sisi kiri dan dikurangkan pada roda sisi kanan.
  *
  * @return	None.
  */
 void Inverse_Kinematics_Mecanum(double Vx, double Vy, double W, double z)
 {
 	float r = (7.6);
-	double V1x = (((Vx - Vy - (41) * W ) / r)*1.040)+z;     //1.049
-	double V2x = (((Vx + Vy + (41) * W ) / r)*1.031)-z;		//1.031
-	double V3x = (((Vx + Vy - (41) * W ) / r)*1.048)+z;		//1.050
-	double V4x = (((Vx - Vy + (41) * W ) / r)*1.031)-z;		//1.037
+	/*
+	 * Urutan motors_bts adalah: belakang kanan, depan kanan,
+	 * belakang kiri, depan kiri. Persamaan berikut dipetakan langsung
+	 * ke posisi fisik tersebut; W positif menghasilkan rotasi kiri/CCW.
+	 */
+	double V1x = (((Vx - Vy + (41) * W ) / r)*1.05)-z;     // Motor 1: belakang kanan
+	double V2x = (((Vx + Vy + (41) * W ) / r)*1.05)-z;     // Motor 2: depan kanan
+	double V3x = (((Vx + Vy - (41) * W ) / r)*1.05)+z;     // Motor 3: belakang kiri
+	double V4x = (((Vx - Vy - (41) * W ) / r)*1.05)+z;     // Motor 4: depan kiri
 
 	setMotorSpeedBTS(&motors_bts[0], (int)V1x);
 	setMotorSpeedBTS(&motors_bts[1], (int)V2x);

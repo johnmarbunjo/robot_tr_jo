@@ -120,49 +120,57 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+	Inverse_Kinematics_Mecanum(100, 0, 0, 0);
+	HAL_Delay(5000);
+	Inverse_Kinematics_Mecanum(-100, 0, 0, 0);
+	HAL_Delay(6000);
+	Inverse_Kinematics_Mecanum(0, 0, 0, 0);
+	/* USER CODE BEGIN 3 */
+  /* Nonaktifkan sementara pemrosesan perintah dari receiveESP. */
+  /*
   switch (receiveESP[0]) {
-		case 1: // MAJU
+		case 1: // MAJU (Vx positif)
 			Inverse_Kinematics_Mecanum(2000, 0, 0, 0);
 			Selection = 1;
 			break;
 
-		case 2: // MUNDUR
+		case 2: // MUNDUR (Vx negatif)
 			Inverse_Kinematics_Mecanum(-2000, 0, 0, 0);
 			Selection = 2;
 			break;
 
-		case 3: // GESER KIRI
+		case 3: // GESER KIRI (Vy positif)
 			Inverse_Kinematics_Mecanum(0, 2000, 0, 0);
 			Selection = 3;
 			break;
 
-		case 4: // GESER KANAN
+		case 4: // GESER KANAN (Vy negatif)
 			Inverse_Kinematics_Mecanum(0, -2000, 0, 0);
 			Selection = 4;
 			break;
 
-		case 5: // PUTAR KIRI (rotasi CCW di tempat)
-			Inverse_Kinematics_Mecanum(0, 0, -40, 0);
-			break;
-
-		case 6: // PUTAR KANAN (rotasi CW di tempat)
+		case 5: // PUTAR KIRI (W positif, rotasi CCW di tempat)
 			Inverse_Kinematics_Mecanum(0, 0, 40, 0);
 			break;
 
-		case 7: // DIAGONAL MAJU-KIRI
-			Inverse_Kinematics_Mecanum(700, -700, 0, 0);
+		case 6: // PUTAR KANAN (W negatif, rotasi CW di tempat)
+			Inverse_Kinematics_Mecanum(0, 0, -40, 0);
 			break;
 
-		case 8: // DIAGONAL MAJU-KANAN
+		case 7: // DIAGONAL MAJU-KIRI (Vx dan Vy positif)
 			Inverse_Kinematics_Mecanum(700, 700, 0, 0);
 			break;
 
-		case 9: // DIAGONAL MUNDUR-KIRI
-			Inverse_Kinematics_Mecanum(-700, -700, 0, 0);
+		case 8: // DIAGONAL MAJU-KANAN (Vx positif, Vy negatif)
+			Inverse_Kinematics_Mecanum(700, -700, 0, 0);
 			break;
 
-		case 10: // DIAGONAL MUNDUR-KANAN
+		case 9: // DIAGONAL MUNDUR-KIRI (Vx negatif, Vy positif)
 			Inverse_Kinematics_Mecanum(-700, 700, 0, 0);
+			break;
+
+		case 10: // DIAGONAL MUNDUR-KANAN (Vx dan Vy negatif)
+			Inverse_Kinematics_Mecanum(-700, -700, 0, 0);
 			break;
 
 		case 11: // STEPPER 3 FORWARD (CW) - Contoh request
@@ -197,7 +205,7 @@ int main(void)
 			backwardAllSteppers();
 			break;
 
-		/* --- PNEUMATIC RELAY CONTROL --- */
+		// --- PNEUMATIC RELAY CONTROL ---
 		case 19: // PNEU1 (C0) ON
 			pneu1_On();
 			break;
@@ -230,7 +238,7 @@ int main(void)
 			pneu4_Off();
 			break;
 
-		/* --- SERVO DS3225 50 Hz CONTROL --- */
+		// --- SERVO DS3225 50 Hz CONTROL ---
 		case 27: // FORWARD SERVO (0 -> 180 DERAJAT)
 			forwardServo();
 			break;
@@ -295,8 +303,9 @@ int main(void)
 			}
 			Inverse_Kinematics_Mecanum(0, 0, 0, 0);
 			break;
-	}    
-  }  
+	}
+  */
+  }
     /* USER CODE BEGIN 3 */
 }
 
