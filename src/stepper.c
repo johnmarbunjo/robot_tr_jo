@@ -1,8 +1,8 @@
 /*
  * stepper.c
  *
- * Driver motor stepper untuk STM32F407 (TB6560 3A Stepper Driver)
- * Konfigurasi 3 Motor Stepper:
+ * Logika pergerakan motor stepper untuk STM32F407 (TB6560 3A Stepper Driver)
+ * Konfigurasi pin tetap dikelola oleh gpio.c / stepper.h:
  *  - Stepper 1: CLK = PC15, CW (DIR) = PC13
  *  - Stepper 2: CLK = PB13, CW (DIR) = PC5
  *  - Stepper 3: CLK = PD6,  CW (DIR) = PD4
@@ -13,46 +13,6 @@
 
 /* Kecepatan default delay pulsa (microsecond) */
 static uint32_t stepperDelayUs = DEFAULT_STEP_DELAY_US;
-
-/**
-  * @brief  Inisialisasi GPIO pin untuk 3 motor stepper sebagai GPIO_OUTPUT (Push-Pull).
-  *         Driver TB6560 3A membutuhkan sinyal CLK (Pulse) dan CW/DIR (Arah).
-  */
-void Stepper_Init(void)
-{
-    GPIO_InitTypeDef GPIO_InitStruct = {0};
-
-    /* Aktifkan Clock GPIO yang digunakan */
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-    __HAL_RCC_GPIOC_CLK_ENABLE();
-    __HAL_RCC_GPIOD_CLK_ENABLE();
-
-    /* Set level awal LOW pada semua pin stepper */
-    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13 | GPIO_PIN_15 | GPIO_PIN_5, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_13, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4 | GPIO_PIN_6, GPIO_PIN_RESET);
-
-    /* Konfigurasi Pin Port C: PC13 (CW1), PC15 (CLK1), PC5 (CW2) */
-    GPIO_InitStruct.Pin = GPIO_PIN_13 | GPIO_PIN_15 | GPIO_PIN_5;
-    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-    HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-
-    /* Konfigurasi Pin Port B: PB13 (CLK2) */
-    GPIO_InitStruct.Pin = GPIO_PIN_13;
-    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-    /* Konfigurasi Pin Port D: PD4 (CW3), PD6 (CLK3) */
-    GPIO_InitStruct.Pin = GPIO_PIN_4 | GPIO_PIN_6;
-    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-    HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
-}
 
 /**
   * @brief  Mengatur delay pulsa CLK dalam mikrodetik (mengatur kecepatan rotasi).
@@ -201,6 +161,11 @@ void stopAllSteppers(void)
     CLK3_OFF;
 }
 
+void stopStepper(void)
+{
+    stopAllSteppers();
+}
+
 /* ====================================================================
  * FUNGSI BERGERAK BERDASARKAN JUMLAH STEP TERTENTU (BLOCKING)
  * ==================================================================== */
@@ -258,4 +223,3 @@ void stepper3_Step(int32_t steps, uint32_t delay_us)
         delayMicroseconds(d);
     }
 }
-

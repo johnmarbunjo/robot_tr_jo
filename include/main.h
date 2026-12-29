@@ -31,8 +31,7 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "invicto_motor.h"
-#include "utils.h"
+
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -50,8 +49,6 @@ extern "C" {
 
 /* USER CODE END EM */
 
-void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
-
 /* Exported functions prototypes ---------------------------------------------*/
 void Error_Handler(void);
 
@@ -59,9 +56,40 @@ void Error_Handler(void);
 
 /* USER CODE END EFP */
 
-/* Private defines -------------------------------------------------------------*/
-/* USER CODE BEGIN Private defines */
+/* Private defines -----------------------------------------------------------*/
+#define STEPPER1_CW_Pin GPIO_PIN_13
+#define STEPPER1_CW_GPIO_Port GPIOC
+#define STEPPER1_CLK_Pin GPIO_PIN_15
+#define STEPPER1_CLK_GPIO_Port GPIOC
+#define PNEU1_Pin GPIO_PIN_0
+#define PNEU1_GPIO_Port GPIOC
+#define PNEU2_Pin GPIO_PIN_1
+#define PNEU2_GPIO_Port GPIOC
+#define PNEU3_Pin GPIO_PIN_2
+#define PNEU3_GPIO_Port GPIOC
+#define PNEU4_Pin GPIO_PIN_3
+#define PNEU4_GPIO_Port GPIOC
+#define STEPPER2_CW_Pin GPIO_PIN_5
+#define STEPPER2_CW_GPIO_Port GPIOC
+#define STEPPER2_CLK_Pin GPIO_PIN_13
+#define STEPPER2_CLK_GPIO_Port GPIOB
+#define STEPPER3_CW_Pin GPIO_PIN_4
+#define STEPPER3_CW_GPIO_Port GPIOD
+#define STEPPER3_CLK_Pin GPIO_PIN_6
+#define STEPPER3_CLK_GPIO_Port GPIOD
 
+/* USER CODE BEGIN Private defines */
+#define PNEU1_ON HAL_GPIO_WritePin(GPIOC, GPIO_PIN_0, GPIO_PIN_SET)
+#define PNEU1_OFF HAL_GPIO_WritePin(GPIOC, GPIO_PIN_0, GPIO_PIN_RESET)
+
+#define PNEU2_ON HAL_GPIO_WritePin(GPIOC, GPIO_PIN_1, GPIO_PIN_SET)
+#define PNEU2_OFF HAL_GPIO_WritePin(GPIOC, GPIO_PIN_1, GPIO_PIN_RESET)
+
+#define PNEU3_ON HAL_GPIO_WritePin(GPIOC, GPIO_PIN_2, GPIO_PIN_SET)
+#define PNEU3_OFF HAL_GPIO_WritePin(GPIOC, GPIO_PIN_2, GPIO_PIN_RESET)
+
+#define PNEU4_ON HAL_GPIO_WritePin(GPIOC, GPIO_PIN_3, GPIO_PIN_SET)
+#define PNEU4_OFF HAL_GPIO_WritePin(GPIOC, GPIO_PIN_3, GPIO_PIN_RESET)  
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus
